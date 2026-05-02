@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David Tang - 电子信息工程 | 全栈开发 | AI 研究</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    body {
+      background-color: #0a0a0a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .glass-hover:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .hero-text {
+      animation: fadeInUp 1.2s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .gradient-blue {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .gradient-pink {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .gradient-green {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .gradient-orange {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .gradient-cyan {
+      background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, #667eea, #f093fb, #4facfe, transparent);
+      transform: translateX(-50%);
+    }
+    
+    @media (max-width: 768px) {
+      .timeline-line {
+        left: 20px;
+      }
+    }
+    
+    .skill-badge {
+      transition: all 0.3s ease;
+    }
+    
+    .skill-badge:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <nav class="fixed top-0 left-0 right-0 z-50 glass">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <a href="#hero" class="text-2xl font-bold gradient-text">David Tang</a>
+      <div class="hidden md:flex space-x-8">
+        <a href="#about" class="nav-link text-gray-300 hover:text-white transition">关于</a>
+        <a href="#experience" class="nav-link text-gray-300 hover:text-white transition">经历</a>
+        <a href="#skills" class="nav-link text-gray-300 hover:text-white transition">技能</a>
+        <a href="#certifications" class="nav-link text-gray-300 hover:text-white transition">证书</a>
+        <a href="#projects" class="nav-link text-gray-300 hover:text-white transition">项目</a>
+        <a href="#contact" class="nav-link text-gray-300 hover:text-white transition">联系</a>
+      </div>
+      <button id="mobile-menu-btn" class="md:hidden">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+      <a href="#about" class="block py-2 text-gray-300 hover:text-white">关于</a>
+      <a href="#experience" class="block py-2 text-gray-300 hover:text-white">经历</a>
+      <a href="#skills" class="block py-2 text-gray-300 hover:text-white">技能</a>
+      <a href="#certifications" class="block py-2 text-gray-300 hover:text-white">证书</a>
+      <a href="#projects" class="block py-2 text-gray-300 hover:text-white">项目</a>
+      <a href="#contact" class="block py-2 text-gray-300 hover:text-white">联系</a>
+    </div>
+  </nav>
+
+  <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80" alt="背景" class="w-full h-full object-cover opacity-20">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0a0a]"></div>
+    </div>
+    <div class="absolute top-20 left-10 w-2 h-2 rounded-full bg-[#667eea] animate-pulse"></div>
+    <div class="absolute top-40 right-20 w-3 h-3 rounded-full bg-[#f093fb] animate-pulse" style="animation-delay: 0.5s"></div>
+    <div class="absolute bottom-40 left-20 w-2 h-2 rounded-full bg-[#43e97b] animate-pulse" style="animation-delay: 1s"></div>
+    <div class="absolute top-60 right-40 w-2 h-2 rounded-full bg-[#fa709a] animate-pulse" style="animation-delay: 1.5s"></div>
+    <div class="absolute bottom-60 right-10 w-3 h-3 rounded-full bg-[#4facfe] animate-pulse" style="animation-delay: 2s"></div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div class="hero-text">
+            <div class="flex items-center justify-center gap-3 mb-4">
+              <i data-lucide="sparkles" class="w-6 h-6 text-[#667eea]"></i>
+              <span class="text-sm text-[#667eea] tracking-widest uppercase font-medium">David Tang</span>
+              <i data-lucide="sparkles" class="w-6 h-6 text-[#764ba2]"></i>
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight">
+              <span class="block">电子信息工程</span>
+              <span class="block gradient-text">全栈开发 × AI 研究</span>
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+              探索硬件与软件的边界，用 AI 赋能技术创新
+            </p>
+            <div class="flex items-center justify-center gap-6 mb-10">
+              <span class="flex items-center gap-2 text-gray-400">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-[#43e97b]"></i>
+                海南大学
+              </span>
+              <span class="flex items-center gap-2 text-gray-400">
+                <i data-lucide="map-pin" class="w-5 h-5 text-[#f093fb]"></i>
+                中国·海南
+              </span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="#projects" class="px-8 py-3 rounded-full bg-gradient-to-r from-[#667eea] to-[#764ba2] hover:opacity-90 transition text-lg font-medium inline-flex items-center justify-center gap-2">
+                <i data-lucide="rocket" class="w-5 h-5"></i>
+                查看项目
+              </a>
+              <a href="#contact" class="px-8 py-3 rounded-full glass hover:bg-white/10 transition text-lg font-medium inline-flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                联系我
+              </a>
+            </div>
+          </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <i data-lucide="chevron-down" class="w-8 h-8 text-gray-400"></i>
+    </div>
+  </section>
+
+  <section id="about" class="py-20 md:py-32">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center flex items-center justify-center gap-3">
+          <i data-lucide="user" class="w-8 h-8 text-[#f093fb]"></i>
+          <span class="gradient-pink">专业经历</span>
+          <i data-lucide="user" class="w-8 h-8 text-[#f093fb]"></i>
+        </h2>
+        <div class="glass rounded-2xl p-8 md:p-12 space-y-6">
+          <div class="flex items-start gap-4">
+            <i data-lucide="zap" class="w-8 h-8 text-[#f093fb] flex-shrink-0 mt-1"></i>
+            <p class="text-gray-300 leading-relaxed text-lg">
+              海南大学电子信息工程本科生，兼具扎实的理论基础与丰富的实践经验。深入参与前沿技术研发，学术背景涵盖信号处理、嵌入式系统、人工智能等方向，致力于将工程实践与学术研究深度融合。
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6 mt-8">
+            <div class="text-center p-4 rounded-lg bg-gradient-to-b from-[#667eea]/10 to-transparent border border-[#667eea]/20">
+              <i data-lucide="flask-conical" class="w-8 h-8 text-[#667eea] mx-auto mb-2"></i>
+              <h3 class="text-3xl font-bold gradient-blue mb-2">3+</h3>
+              <p class="text-gray-400">年研究经验</p>
+            </div>
+            <div class="text-center p-4 rounded-lg bg-gradient-to-b from-[#f093fb]/10 to-transparent border border-[#f093fb]/20">
+              <i data-lucide="folder-git" class="w-8 h-8 text-[#f093fb] mx-auto mb-2"></i>
+              <h3 class="text-3xl font-bold gradient-pink mb-2">10+</h3>
+              <p class="text-gray-400">开源项目</p>
+            </div>
+            <div class="text-center p-4 rounded-lg bg-gradient-to-b from-[#43e97b]/10 to-transparent border border-[#43e97b]/20">
+              <i data-lucide="users" class="w-8 h-8 text-[#43e97b] mx-auto mb-2"></i>
+              <h3 class="text-3xl font-bold gradient-cyan mb-2">5+</h3>
+              <p class="text-gray-400">技术社区贡献</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="py-20 md:py-32 relative">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center fade-in flex items-center justify-center gap-3">
+        <i data-lucide="calendar" class="w-8 h-8 text-[#43e97b]"></i>
+        <span class="gradient-green">时间轴</span>
+        <i data-lucide="calendar" class="w-8 h-8 text-[#43e97b]"></i>
+      </h2>
+      <div class="relative">
+        <div class="timeline-line"></div>
+        <div class="space-y-12">
+          <div class="relative fade-in">
+            <div class="md:w-1/2 md:pr-12 md:text-right">
+              <div class="glass rounded-xl p-6 glass-hover transition-all duration-300 border-l-4 border-r-4 border-transparent md:border-l-0 md:border-r-[#667eea]">
+                <span class="text-sm text-[#667eea] font-medium flex items-center justify-end gap-1">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                  2024.09 - 至今
+                </span>
+                <h3 class="text-xl font-bold mt-2 mb-3 gradient-blue flex items-center justify-end gap-2">
+                  实践志愿兼创新创业委员
+                  <i data-lucide="hand-heart" class="w-5 h-5 text-[#667eea]"></i>
+                </h3>
+                <p class="text-gray-400 mb-3 flex items-center justify-end gap-1">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                  海南大学青云书院
+                </p>
+                <p class="text-gray-300 text-sm">
+                  统筹发布校级电子信息类赛事及学术讲座通知，覆盖 300+ 师生；组织 5 次专业志愿活动，协调跨部门资源，活动落地效率提升 30%。
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="relative fade-in">
+            <div class="md:w-1/2 md:ml-auto md:pl-12">
+              <div class="glass rounded-xl p-6 glass-hover transition-all duration-300 border-l-4 border-[#f093fb]">
+                <span class="text-sm text-[#f093fb] font-medium flex items-center gap-1">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                  2026.01 - 2026.04
+                </span>
+                <h3 class="text-xl font-bold mt-2 mb-3 gradient-pink flex items-center gap-2">
+                  <i data-lucide="briefcase" class="w-5 h-5 text-[#f093fb]"></i>
+                  软件开发工程师
+                </h3>
+                <p class="text-gray-400 mb-3 flex items-center gap-1">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                  长三角国数
+                </p>
+                <p class="text-gray-300 text-sm">
+                  基于 ChatWiki 开源项目进行二次开发，打造定制化企业知识库系统「NICE」。负责前端 Vue.js UI 改造、权限管理功能开发，修复文件上传问题，并成功部署至公司云服务器。技术栈：Vue.js、Golang、Python、PostgreSQL + pgvector。
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="relative fade-in">
+            <div class="md:w-1/2 md:pr-12 md:text-right">
+              <div class="glass rounded-xl p-6 glass-hover transition-all duration-300 border-l-4 border-r-4 border-transparent md:border-l-0 md:border-r-[#43e97b]">
+                <span class="text-sm text-[#43e97b] font-medium flex items-center justify-end gap-1">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                  2024 - 至今
+                </span>
+                <h3 class="text-xl font-bold mt-2 mb-3 gradient-cyan flex items-center justify-end gap-2">
+                  电子信息工程学士
+                  <i data-lucide="graduation-cap" class="w-5 h-5 text-[#43e97b]"></i>
+                </h3>
+                <p class="text-gray-400 mb-3 flex items-center justify-end gap-1">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                  海南大学
+                </p>
+                <p class="text-gray-300 text-sm">
+                  主修信号与系统、数字电路、嵌入式开发等核心课程，积极参与科研项目与开源社区，探索 AI 与硬件的交叉领域。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="py-20 md:py-32">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center fade-in flex items-center justify-center gap-3">
+        <i data-lucide="star" class="w-8 h-8 text-[#fa709a]"></i>
+        <span class="gradient-orange">核心技能</span>
+        <i data-lucide="star" class="w-8 h-8 text-[#fa709a]"></i>
+      </h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div class="glass rounded-xl p-6 glass-hover transition-all duration-300 fade-in border-l-4 border-[#667eea]">
+          <i data-lucide="code" class="w-10 h-10 text-[#667eea] mb-4"></i>
+          <h3 class="text-xl font-bold mb-4 gradient-blue">编程语言</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#667eea]/20 to-[#764ba2]/20 text-sm text-[#667eea]">C/C++</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#667eea]/20 to-[#764ba2]/20 text-sm text-[#667eea]">Java</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#667eea]/20 to-[#764ba2]/20 text-sm text-[#667eea]">JavaScript</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#667eea]/20 to-[#764ba2]/20 text-sm text-[#667eea]">Python</span>
+          </div>
+        </div>
+        <div class="glass rounded-xl p-6 glass-hover transition-all duration-300 fade-in border-l-4 border-[#f093fb]">
+          <i data-lucide="cpu" class="w-10 h-10 text-[#f093fb] mb-4"></i>
+          <h3 class="text-xl font-bold mb-4 gradient-pink">嵌入式与硬件</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-sm text-[#f093fb]">STM32</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-sm text-[#f093fb]">FPGA</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-sm text-[#f093fb]">PCB 设计</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-sm text-[#f093fb]">RTOS</span>
+          </div>
+        </div>
+        <div class="glass rounded-xl p-6 glass-hover transition-all duration-300 fade-in border-l-4 border-[#fa709a]">
+          <i data-lucide="brain" class="w-10 h-10 text-[#fa709a] mb-4"></i>
+          <h3 class="text-xl font-bold mb-4 gradient-orange">AI & 大模型</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#fa709a]/20 to-[#fee140]/20 text-sm text-[#fa709a]">RAG</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#fa709a]/20 to-[#fee140]/20 text-sm text-[#fa709a]">LLM 微调</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#fa709a]/20 to-[#fee140]/20 text-sm text-[#fa709a]">PyTorch</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#fa709a]/20 to-[#fee140]/20 text-sm text-[#fa709a]">LangChain</span>
+          </div>
+        </div>
+        <div class="glass rounded-xl p-6 glass-hover transition-all duration-300 fade-in border-l-4 border-[#43e97b]">
+          <i data-lucide="globe" class="w-10 h-10 text-[#43e97b] mb-4"></i>
+          <h3 class="text-xl font-bold mb-4 gradient-cyan">全栈开发</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#43e97b]/20 to-[#38f9d7]/20 text-sm text-[#43e97b]">React</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#43e97b]/20 to-[#38f9d7]/20 text-sm text-[#43e97b]">Node.js</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#43e97b]/20 to-[#38f9d7]/20 text-sm text-[#43e97b]">Tailwind CSS</span>
+            <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#43e97b]/20 to-[#38f9d7]/20 text-sm text-[#43e97b]">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="py-20 md:py-32">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center fade-in flex items-center justify-center gap-3">
+        <i data-lucide="award" class="w-8 h-8 text-[#4facfe]"></i>
+        <span class="gradient-cyan">技能证书</span>
+        <i data-lucide="award" class="w-8 h-8 text-[#4facfe]"></i>
+      </h2>
+      <div class="max-w-4xl mx-auto space-y-8">
+          <div class="glass rounded-xl p-6 md:p-8 fade-in border-l-4 border-[#f093fb]">
+            <div class="flex items-start gap-4 mb-2">
+              <i data-lucide="award" class="w-8 h-8 text-[#f093fb] flex-shrink-0 mt-1"></i>
+              <div>
+                <h3 class="text-xl font-bold mb-3 gradient-pink">证书</h3>
+                <p class="text-gray-300">
+                  驾驶证、普通话二级乙等、中兴捧月"星匠师"巧匠精英挑战赛 5G 赛项省赛二等奖
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-6 md:p-8 fade-in border-l-4 border-[#43e97b]">
+            <div class="flex items-start gap-4 mb-2">
+              <i data-lucide="wrench" class="w-8 h-8 text-[#43e97b] flex-shrink-0 mt-1"></i>
+              <div>
+                <h3 class="text-xl font-bold mb-3 gradient-cyan">技能</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#667eea]/20 to-[#764ba2]/20 text-sm text-[#667eea]">Visio</span>
+                  <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-sm text-[#f093fb]">PowerPoint</span>
+                  <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#4facfe]/20 to-[#00f2fe]/20 text-sm text-[#4facfe]">Excel</span>
+                  <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#fa709a]/20 to-[#fee140]/20 text-sm text-[#fa709a]">Word</span>
+                  <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#43e97b]/20 to-[#38f9d7]/20 text-sm text-[#43e97b]">Python</span>
+                  <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#667eea]/20 to-[#764ba2]/20 text-sm text-[#667eea]">SQL</span>
+                  <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-sm text-[#f093fb]">Office</span>
+                  <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#4facfe]/20 to-[#00f2fe]/20 text-sm text-[#4facfe]">Stata</span>
+                  <span class="skill-badge px-3 py-1 rounded-full bg-gradient-to-r from-[#fa709a]/20 to-[#fee140]/20 text-sm text-[#fa709a]">Golang</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-xl p-6 md:p-8 fade-in border-l-4 border-[#4facfe]">
+            <div class="flex items-start gap-4">
+              <i data-lucide="languages" class="w-8 h-8 text-[#4facfe] flex-shrink-0 mt-1"></i>
+              <div>
+                <h3 class="text-xl font-bold mb-3 gradient-green">语言</h3>
+                <p class="text-gray-300">英语（CET-4）</p>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <section id="projects" class="py-20 md:py-32">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center fade-in flex items-center justify-center gap-3">
+        <i data-lucide="folder-open" class="w-8 h-8 text-[#f093fb]"></i>
+        <span class="gradient-pink">精选项目</span>
+        <i data-lucide="folder-open" class="w-8 h-8 text-[#f093fb]"></i>
+      </h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div class="glass rounded-xl overflow-hidden glass-hover transition-all duration-300 fade-in border-t-4 border-[#f093fb]">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="AI 知识库" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="github" class="w-5 h-5 text-[#f093fb]"></i>
+              <span class="text-sm text-[#f093fb]">开源项目</span>
+              <i data-lucide="bot" class="w-5 h-5 text-[#f093fb] ml-auto"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 gradient-pink">KnlHub AI 知识库</h3>
+            <p class="text-gray-400 text-sm mb-4">
+              基于 RAG 架构的 AI 知识库系统。支持多格式文档上传与向量化，自然语言对话查询，内置 AI 智能体与 Skills 模块，集成 pgvector 向量检索与 Redis 缓存。
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-[#f093fb] text-xs">React</span>
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-[#f093fb] text-xs">FastAPI</span>
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-[#f093fb] text-xs">PostgreSQL</span>
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#f093fb]/20 to-[#f5576c]/20 text-[#f093fb] text-xs">RAG</span>
+            </div>
+            <a href="https://github.com/deweitang27-coder/knlhub" target="_blank" class="inline-flex items-center gap-2 text-[#f093fb] hover:underline">
+              <span>查看代码</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden glass-hover transition-all duration-300 fade-in border-t-4 border-[#43e97b]">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80" alt="游戏引擎" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="github" class="w-5 h-5 text-[#43e97b]"></i>
+              <span class="text-sm text-[#43e97b]">开源项目</span>
+              <i data-lucide="gamepad-2" class="w-5 h-5 text-[#43e97b] ml-auto"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 gradient-cyan">AETHEL-7: Machine Uprising</h3>
+            <p class="text-gray-400 text-sm mb-4">
+              一款快节奏 Roguelite 生存游戏，为 Gamedev.js Jam 2026 打造。在霓虹赛博朋克世界中对抗机器起义，使用 HTML 与 JavaScript 构建。
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#43e97b]/20 to-[#38f9d7]/20 text-[#43e97b] text-xs">HTML</span>
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#43e97b]/20 to-[#38f9d7]/20 text-[#43e97b] text-xs">JavaScript</span>
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#43e97b]/20 to-[#38f9d7]/20 text-[#43e97b] text-xs">GameDev.js</span>
+            </div>
+            <a href="https://github.com/deweitang27-coder/AETHEL-7-MACHINE-UPRISING" target="_blank" class="inline-flex items-center gap-2 text-[#43e97b] hover:underline">
+              <span>查看代码</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden glass-hover transition-all duration-300 fade-in border-t-4 border-[#fa709a]">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Web 应用" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="github" class="w-5 h-5 text-[#fa709a]"></i>
+              <span class="text-sm text-[#fa709a]">开源项目</span>
+              <i data-lucide="layout-dashboard" class="w-5 h-5 text-[#fa709a] ml-auto"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 gradient-orange">全栈 Web 应用平台</h3>
+            <p class="text-gray-400 text-sm mb-4">
+              基于 React 和 Node.js 构建的企业级管理平台，支持实时数据可视化、权限管理与多端适配。
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#fa709a]/20 to-[#fee140]/20 text-[#fa709a] text-xs">React</span>
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#fa709a]/20 to-[#fee140]/20 text-[#fa709a] text-xs">TypeScript</span>
+              <span class="px-2 py-1 rounded bg-gradient-to-r from-[#fa709a]/20 to-[#fee140]/20 text-[#fa709a] text-xs">MongoDB</span>
+            </div>
+            <a href="#" class="inline-flex items-center gap-2 text-[#fa709a] hover:underline">
+              <span>查看代码</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 md:py-32">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-8">
+          <i data-lucide="heart" class="w-8 h-8 text-[#f093fb] inline-block mx-2"></i>
+          <span class="gradient-blue">联系我</span>
+          <i data-lucide="heart" class="w-8 h-8 text-[#f093fb] inline-block mx-2"></i>
+        </h2>
+        <p class="text-gray-300 text-lg mb-12">
+          无论是项目合作、技术交流还是其他机会，欢迎随时联系我
+        </p>
+        <div class="space-y-6 max-w-lg mx-auto">
+          <a href="https://github.com/deweitang27-coder" target="_blank" class="glass rounded-full p-4 glass-hover transition-all duration-300 inline-flex items-center justify-center gap-3 w-full border border-[#667eea]/30 hover:border-[#667eea]">
+            <i data-lucide="github" class="w-6 h-6 text-[#667eea]"></i>
+            <span class="text-[#667eea] font-medium">GitHub</span>
+          </a>
+          <div class="glass rounded-full p-4 flex items-center justify-center gap-3 border border-[#f093fb]/30">
+            <i data-lucide="mail" class="w-6 h-6 text-[#f093fb]"></i>
+            <span class="text-[#f093fb] font-medium">deweitang27@gmail.com</span>
+          </div>
+          <div class="glass rounded-full p-4 flex items-center justify-center gap-3 border border-[#43e97b]/30">
+            <i data-lucide="message-circle" class="w-6 h-6 text-[#43e97b]"></i>
+            <span class="text-[#43e97b] font-medium">3542199929</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-8 border-t border-white/10">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <i data-lucide="code-2" class="w-5 h-5 text-[#667eea]"></i>
+        <span class="text-gray-500 text-sm">用心编码，热爱创造</span>
+        <i data-lucide="heart" class="w-5 h-5 text-[#f093fb]"></i>
+      </div>
+      <p class="text-gray-400">
+        © 2026 David Tang. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
